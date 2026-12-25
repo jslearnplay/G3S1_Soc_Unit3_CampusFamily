@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>三上社會 第三單元：我的校園和家庭生活</title>
+  <style>
+    :root {
+      --bg: #FFFDF7;
+      --card: #FFFFFF;
+      --border: #EFE4D2;
+      --text: #3B322C;
+      --muted: #6E6259;
+      --orange: #F59E0B;
+      --orange-bg: #FEF3C7;
+      --green: #10B981;
+      --green-bg: #D1FAE5;
+      --blue: #3B82F6;
+      --blue-bg: #DBEAFE;
+      --coral: #F43F5E;
+      --coral-bg: #FFE4E6;
+      --shadow: 0 5px 0 #EFE4D2, 0 8px 18px rgba(59, 50, 44, 0.06);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(#EFE4D2 1.2px, transparent 1.2px);
+      background-size: 22px 22px;
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    button:active { transform: scale(0.97); }
+
+    /* 頂部固定導覽列 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 253, 247, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--border);
+      box-shadow: 0 2px 10px rgba(59, 50, 44, 0.05);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .header-inner {
+      padding: 12px 0 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--orange);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 0 #D97706;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .brand-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--orange-bg);
+      color: #B45309;
+      margin-bottom: 2px;
+    }
+
+    /* 語音控制列 */
+    .speech-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      padding: 6px 10px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .rate-btn {
+      padding: 4px 10px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--bg);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .rate-btn.active {
+      background: var(--orange);
+      color: #fff;
+      border-color: var(--orange);
+    }
+
+    .stop-btn {
+      padding: 4px 10px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--coral-bg);
+      color: var(--coral);
+    }
+
+    /* 主分頁導覽 */
+    .main-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .tab-btn {
+      flex-shrink: 0;
+      padding: 9px 16px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      background: #fff;
+      color: var(--text);
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn:hover { background: var(--orange-bg); }
+
+    .tab-btn.active {
+      background: var(--coral);
+      color: #fff;
+      border-color: var(--coral);
+      box-shadow: 0 3px 0 #BE123C;
+    }
+
+    /* 共用卡片與排版 */
+    main { padding-top: 22px; }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-head h2 {
+      font-size: 1.3rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .pill-orange { background: var(--orange-bg); color: #B45309; }
+    .pill-green { background: var(--green-bg); color: #047857; }
+    .pill-blue { background: var(--blue-bg); color: #1D4ED8; }
+    .pill-coral { background: var(--coral-bg); color: #BE123C; }
+
+    .btn {
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--coral); color: #fff; box-shadow: 0 3px 0 #BE123C; }
+    .btn-green { background: var(--green); color: #fff; box-shadow: 0 3px 0 #047857; }
+    .btn-blue { background: var(--blue-bg); color: #1D4ED8; border: 1.5px solid #93C5FD; }
+    .btn-orange { background: var(--orange-bg); color: #B45309; border: 1.5px solid #FCD34D; }
+    .btn-outline { background: var(--bg); color: var(--text); border: 2px solid var(--border); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+    @media (max-width: 820px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+    @media (min-width: 560px) and (max-width: 820px) {
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Toast 提示 */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: #fff;
+      padding: 11px 20px;
+      border-radius: 16px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      border: 2px solid var(--orange);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 999;
+      max-width: 90vw;
+      text-align: center;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* TAB 1: 樹狀圖與挖空 */
+    .tree-branch-title {
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-weight: 900;
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tree-item {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .tree-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-weight: 900;
+      font-size: 0.96rem;
+    }
+    .kw-tag {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 8px;
+      font-weight: 900;
+      margin: 0 2px;
+    }
+    .blank-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 82px;
+      padding: 2px 10px;
+      margin: 2px 3px;
+      border-radius: 10px;
+      border: 2px dashed var(--coral);
+      background: var(--coral-bg);
+      color: #BE123C;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+    .blank-slot.active-slot {
+      border-style: solid;
+      border-color: var(--blue);
+      background: var(--blue-bg);
+      color: #1D4ED8;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+    }
+    .blank-slot.filled {
+      border-style: solid;
+      border-color: var(--green);
+      background: var(--green-bg);
+      color: #047857;
+      cursor: default;
+    }
+    .word-bank {
+      background: var(--orange-bg);
+      border: 2px solid #FCD34D;
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+    .word-chip {
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: #fff;
+      border: 2px solid #F59E0B;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin: 4px;
+    }
+    .word-chip:hover { background: var(--orange); color: #fff; }
+
+    .progress-wrap {
+      height: 12px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      flex: 1;
+      min-width: 140px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--green);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .shake { animation: shake 0.35s ease; }
+
+    /* TAB 2: 分類台與翻翻卡 */
+    .pool-box {
+      background: var(--bg);
+      border: 2px dashed var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      min-height: 70px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .club-chip {
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: #fff;
+      border: 2px solid var(--border);
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .club-chip.selected {
+      background: var(--coral);
+      color: #fff;
+      border-color: var(--coral);
+      transform: scale(1.05);
+    }
+    .bin-box {
+      border-radius: 16px;
+      padding: 14px;
+      border: 2px solid var(--border);
+      cursor: pointer;
+      min-height: 125px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bin-box:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .placed-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin: 2px;
+    }
+
+    /* 翻翻卡 */
+    .flip-card { perspective: 1000px; height: 220px; cursor: pointer; }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 16px;
+      padding: 16px;
+      border: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .flip-front { align-items: center; text-align: center; }
+    .flip-back { transform: rotateY(180deg); background: #fff; justify-content: flex-start; overflow-y: auto; }
+    .flip-back ul { padding-left: 18px; font-size: 0.88rem; margin-top: 6px; }
+    .flip-back li { margin-bottom: 4px; }
+
+    /* TAB 3: 子分頁 */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .sub-tab-btn {
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      background: #fff;
+      color: var(--text);
+      border: 2px solid var(--border);
+    }
+    .sub-tab-btn.active {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+    .sub-panel { display: none; }
+    .sub-panel.active { display: block; animation: fadeIn 0.25s ease; }
+
+    /* 家族樹卡片網格 */
+    .family-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 720px) {
+      .family-split { grid-template-columns: 1fr; }
+    }
+    .side-box {
+      border-radius: 16px;
+      padding: 14px;
+      border: 2px dashed;
+    }
+    .side-dad { background: #EFF6FF; border-color: #93C5FD; }
+    .side-mom { background: #FFF1F2; border-color: #FDA4AF; }
+    .rel-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .rel-btn {
+      padding: 7px 12px;
+      border-radius: 12px;
+      background: #fff;
+      border: 2px solid var(--border);
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .rel-btn.active {
+      background: var(--orange);
+      color: #fff;
+      border-color: var(--orange);
+    }
+
+    /* 獨立人口變化探索站 */
+    .scenario-stage {
+      background: linear-gradient(135deg, #FFFDF7, #FEF3C7);
+      border: 2px solid #FCD34D;
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .scenario-svg {
+      width: 140px;
+      height: 112px;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .scenario-info { flex: 1; min-width: 240px; }
+    .event-card {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #fff;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .event-card.active-add { border-color: var(--green); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2); }
+    .event-card.active-rem { border-color: var(--coral); box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.2); }
+
+    /* 選項按鈕 */
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--coral); background: var(--coral-bg); }
+    .opt-btn.correct { background: var(--green); color: #fff; border-color: var(--green); }
+    .opt-btn.wrong { background: var(--coral-bg); color: #BE123C; border-color: var(--coral); }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部固定導覽列 -->
+  <header>
+    <div class="container header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5L12 3l9 7.5"></path>
+              <path d="M5 9.5V20h14V9.5"></path>
+              <path d="M10 20v-6h4v6"></path>
+            </svg>
+          </div>
+          <div>
+            <span class="brand-badge">翰林三上社會</span>
+            <h1>第三單元：我的校園和家庭生活</h1>
+          </div>
+        </div>
+
+        <div class="speech-bar">
+          <span>🔊 語速：</span>
+          <button type="button" class="rate-btn" data-rate="0.8">慢 0.8x</button>
+          <button type="button" class="rate-btn active" data-rate="1.0">標準 1.0x</button>
+          <button type="button" class="rate-btn" data-rate="1.2">快 1.2x</button>
+          <button type="button" class="stop-btn" id="btn-stop-speech">⏹️ 停止</button>
+        </div>
+      </div>
+
+      <nav class="main-tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tab-tree">🌳 重點樹狀圖</button>
+        <button type="button" class="tab-btn" data-tab="tab-lesson1">🏫 第1課：校園活動</button>
+        <button type="button" class="tab-btn" data-tab="tab-lesson2">🏡 第2課：家庭生活</button>
+        <button type="button" class="tab-btn" data-tab="tab-quiz">🏆 素養練功房</button>
+      </nav>
+    </div>
+  </header>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <main class="container">
+
+    <!-- ======================================================= -->
+    <!-- 分頁 1：🌳 重點樹狀圖 -->
+    <!-- ======================================================= -->
+    <section id="tab-tree" class="tab-panel active">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>🌳 單元重點樹狀圖</h2>
+            <p class="section-sub">先用「瀏覽記憶模式」熟悉課文，再切換「挖空挑戰模式」點選詞彙庫自我檢測！</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="btn-tree-view" class="btn btn-green">📖 瀏覽記憶模式</button>
+            <button type="button" id="btn-tree-quiz" class="btn btn-outline">✏️ 挖空挑戰模式</button>
+          </div>
+        </div>
+
+        <div id="tree-quiz-bar" class="hidden">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-bottom:10px;">
+            <strong style="font-size:0.92rem;">完成進度：<span id="tree-progress-text" style="color:var(--green);">0 / 16</span></strong>
+            <div class="progress-wrap"><div id="tree-progress-fill" class="progress-fill"></div></div>
+            <button type="button" id="btn-tree-reset" class="btn btn-orange">🔄 重新挑戰</button>
+            <button type="button" id="btn-tree-reveal" class="btn btn-blue">👀 顯示全部答案</button>
+          </div>
+          <div class="word-bank">
+            <div style="font-size:0.86rem; font-weight:800; margin-bottom:6px;">🧩 詞彙庫（點選下方橘色空格，再點選這裡的詞彙填入）：</div>
+            <div id="tree-word-bank"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tree-grid" class="grid-2"></div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- 分頁 2：🏫 第1課：校園活動 -->
+    <!-- ======================================================= -->
+    <section id="tab-lesson1" class="tab-panel">
+      <!-- 1. 活動與社團分類台 -->
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <span class="pill pill-orange">重點 1</span>
+            <h2>🎯 活動與社團分類台</h2>
+            <p class="section-sub">先點選一張項目卡，再點選下方正確的分類箱，把它送回家！</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-blue" id="btn-speak-l1-club">🔊 朗讀重點</button>
+            <button type="button" class="btn btn-orange" id="btn-reset-club">🔄 重新分類</button>
+          </div>
+        </div>
+
+        <div id="club-pool" class="pool-box"></div>
+
+        <div class="grid-3">
+          <div class="bin-box" data-cat="多元學習活動" style="background:#FFFBEB; border-color:#FCD34D;">
+            <strong style="color:#B45309;">🎪 多元學習活動</strong>
+            <span style="font-size:0.8rem; color:var(--muted);">全校性或配合節日舉辦</span>
+            <div id="bin-多元學習活動"></div>
+          </div>
+          <div class="bin-box" data-cat="音樂性社團" style="background:#EFF6FF; border-color:#93C5FD;">
+            <strong style="color:#1D4ED8;">🎵 音樂性社團</strong>
+            <span style="font-size:0.8rem; color:var(--muted);">培養歌唱或樂器興趣</span>
+            <div id="bin-音樂性社團"></div>
+          </div>
+          <div class="bin-box" data-cat="運動性社團" style="background:#ECFDF5; border-color:#6EE7B7;">
+            <strong style="color:#047857;">⚽ 運動性社團</strong>
+            <span style="font-size:0.8rem; color:var(--muted);">鍛鍊體能與團隊默契</span>
+            <div id="bin-運動性社團"></div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px; padding:12px 14px; border-radius:14px; background:var(--orange-bg); font-size:0.9rem; font-weight:800;">
+          💡 選擇社團小提醒：可以依據自己的「興趣」，以及「老師與父母」的建議，選擇適合的社團參加！
+        </div>
+      </div>
+
+      <!-- 2. 人際互動與合作翻翻卡 -->
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <span class="pill pill-green">重點 2 &amp; 3</span>
+            <h2>🤝 人際互動與合作翻翻卡</h2>
+            <p class="section-sub">點擊卡片翻面，複習書法社、籃球社、海報比賽與作文比賽的好表現！</p>
+          </div>
+          <button type="button" class="btn btn-blue" id="btn-speak-l1-flip">🔊 朗讀重點</button>
+        </div>
+
+        <div class="grid-2" id="l1-flip-grid"></div>
+      </div>
+
+      <!-- 3. 校園感謝地圖 -->
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <span class="pill pill-blue">重點 4</span>
+            <h2>💐 校園感謝地圖</h2>
+            <p class="section-sub">看看校園裡為我們服務的人員，點擊「送出感謝小花」表達心意！</p>
+          </div>
+          <div style="padding:8px 14px; border-radius:14px; background:var(--coral-bg); color:#BE123C; font-weight:900;">
+            🌸 已送出感謝小花：<span id="flower-count">0</span> 朵
+          </div>
+        </div>
+
+        <div class="grid-3" id="helpers-grid"></div>
+
+        <div style="margin-top:16px; padding:14px; border-radius:14px; background:var(--blue-bg); border:1.5px solid #93C5FD; font-size:0.9rem;">
+          <strong style="color:#1D4ED8;">🌟 學生服務性團體：</strong>
+          校園裡還有由同學組成的服務團體，例如<strong>「環保小尖兵」</strong>（協助維護環境整潔）、<strong>「交通服務隊」</strong>（協助維持上放學秩序）、<strong>「新生服務隊」</strong>（引導小一新生適應校園），我們也要感謝他們！
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- 分頁 3：🏡 第2課：家庭生活（4 個子分頁） -->
+    <!-- ======================================================= -->
+    <section id="tab-lesson2" class="tab-panel">
+      <div class="sub-tabs" role="tablist">
+        <button type="button" class="sub-tab-btn active" data-sub="sub-family">🌳 A. 家族樹與稱謂</button>
+        <button type="button" class="sub-tab-btn" data-sub="sub-pop">🏠 B. 人口變化探索站</button>
+        <button type="button" class="sub-tab-btn" data-sub="sub-conflict">⛺ C. 露營與角色衝突</button>
+        <button type="button" class="sub-tab-btn" data-sub="sub-safety">🛡️ D. 家事分工與 113</button>
+      </div>
+
+      <!-- 子分頁 A：互動家族樹與稱謂大配對 -->
+      <div id="sub-family" class="sub-panel active">
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <span class="pill pill-green">重點 2</span>
+              <h2>🌳 互動家族樹（父系 vs. 母系）</h2>
+              <p class="section-sub">點擊任一位親戚查看正確稱謂與關係；也可以點「多重角色」看同一人在家的不同身分！</p>
+            </div>
+            <button type="button" class="btn btn-blue" id="btn-speak-rel">🔊 朗讀介紹</button>
+          </div>
+
+          <div class="family-split">
+            <div class="side-box side-dad">
+              <strong style="color:#1D4ED8;">👨 爸爸的家人（父系親屬）</strong>
+              <div class="rel-grid" id="rel-dad-list"></div>
+            </div>
+            <div class="side-box side-mom">
+              <strong style="color:#BE123C;">👩 媽媽的家人（母系親屬）</strong>
+              <div class="rel-grid" id="rel-mom-list"></div>
+            </div>
+          </div>
+
+          <div style="margin-bottom:14px; display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+            <strong style="font-size:0.9rem;">🎭 同一人的多重角色：</strong>
+            <button type="button" class="rel-btn" data-rel="dad">👨 爸爸</button>
+            <button type="button" class="rel-btn" data-rel="mom">👩 媽媽</button>
+            <button type="button" class="rel-btn active" data-rel="me">🌟 我</button>
+          </div>
+
+          <div id="rel-detail-box" style="padding:16px; border-radius:16px; background:var(--orange-bg); border:2px solid #FCD34D;">
+            <h3 id="rel-detail-title" style="font-size:1.1rem; font-weight:900;">🌟 我</h3>
+            <p id="rel-detail-desc" style="margin-top:4px; font-size:0.94rem;"></p>
+            <div id="rel-detail-roles" style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px;"></div>
+          </div>
+        </div>
+
+        <!-- 稱謂快問快答（12題） -->
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <span class="pill pill-orange">12 題互動練習</span>
+              <h2>⚡ 稱謂快問快答</h2>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <span style="font-weight:900; color:var(--green); font-size:0.92rem;">得分：<span id="rel-quiz-score">0</span> / 12</span>
+              <button type="button" class="btn btn-blue" id="btn-speak-rel-q">🔊 朗讀題目</button>
+              <button type="button" class="btn btn-orange" id="btn-reset-rel-q">🔄 重新開始</button>
+            </div>
+          </div>
+
+          <div style="max-width:640px; margin:0 auto;">
+            <div style="font-size:0.85rem; font-weight:800; color:var(--muted); margin-bottom:6px;">第 <span id="rel-q-num">1</span> / 12 題</div>
+            <h3 id="rel-q-text" style="font-size:1.15rem; font-weight:900; margin-bottom:14px;"></h3>
+            <div id="rel-q-opts" class="grid-2"></div>
+            <div id="rel-q-fb" class="hidden" style="margin-top:12px; padding:12px 14px; border-radius:12px; font-weight:800; font-size:0.9rem;"></div>
+            <div style="text-align:right; margin-top:12px;">
+              <button type="button" id="btn-next-rel-q" class="btn btn-primary hidden">下一題 ➡️</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 子分頁 B：家庭人口變化探索站（獨立情境，絕不連動更改一家四口） -->
+      <div id="sub-pop" class="sub-panel">
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <span class="pill pill-coral">獨立情境探索</span>
+              <h2>🏠 家庭人口變化探索站</h2>
+              <p class="section-sub">點選下方 6 張獨立事件原因卡，認識家庭人口為何增加或減少，以及帶來的角色轉變！</p>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px; min-width:220px;">
+              <strong style="font-size:0.88rem; white-space:nowrap;">已探索：<span id="pop-progress-text" style="color:var(--coral);">1 / 6</span> 種原因</strong>
+              <div class="progress-wrap"><div id="pop-progress-fill" class="progress-fill" style="background:var(--coral);"></div></div>
+            </div>
+          </div>
+
+          <!-- 獨立展示區 -->
+          <div class="scenario-stage">
+            <div class="scenario-svg" id="pop-stage-svg"></div>
+            <div class="scenario-info">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+                <div>
+                  <span id="pop-stage-badge" class="pill"></span>
+                  <h3 id="pop-stage-title" style="font-size:1.15rem; font-weight:900;"></h3>
+                </div>
+                <button type="button" class="btn btn-blue" id="btn-speak-pop">🔊 朗讀情境</button>
+              </div>
+              <p id="pop-stage-desc" style="font-size:0.94rem; margin-bottom:8px;"></p>
+              <div style="background:#fff; padding:8px 12px; border-radius:10px; border:1.5px solid var(--border); font-size:0.88rem; margin-bottom:8px;">
+                <strong style="color:#1D4ED8;">🎭 角色轉變：</strong><span id="pop-stage-role"></span>
+              </div>
+              <div style="background:#FFFBEB; padding:8px 12px; border-radius:10px; border:1.5px solid #FCD34D; font-size:0.88rem; font-weight:800; color:#92400E;">
+                💛 無論家庭成員怎麼轉變，只要彼此關心照顧、陪伴成長，就是溫暖的家！
+              </div>
+            </div>
+          </div>
+
+          <!-- 兩組獨立事件卡 -->
+          <div class="grid-2">
+            <div style="background:#ECFDF5; border:2px solid #6EE7B7; border-radius:16px; padding:14px;">
+              <h3 style="color:#047857; font-size:1rem; font-weight:900; margin-bottom:10px;">➕ 人口增加的原因（點擊探索）</h3>
+              <div id="pop-list-add"></div>
+            </div>
+            <div style="background:#FFF1F2; border:2px solid #FDA4AF; border-radius:16px; padding:14px;">
+              <h3 style="color:#BE123C; font-size:1rem; font-weight:900; margin-bottom:10px;">➖ 人口減少的原因（點擊探索）</h3>
+              <div id="pop-list-rem"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 子分頁 C：露營三部曲 ＆ 角色衝突解題機 -->
+      <div id="sub-conflict" class="sub-panel">
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <span class="pill pill-blue">重點 3</span>
+              <h2>⛺ 家庭活動三部曲（以全家去露營為例）</h2>
+              <p class="section-sub">點擊時間軸步驟，看看活動前、中、後該注意什麼！</p>
+            </div>
+            <button type="button" class="btn btn-blue" id="btn-speak-camp">🔊 朗讀重點</button>
+          </div>
+          <div class="grid-3" id="camp-steps"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <span class="pill pill-coral">重點 6 &amp; 探究社會四步驟</span>
+              <h2>🧩 角色衝突解題機</h2>
+              <p class="section-sub">選擇一個生活情境，依序點擊解鎖 4 個步驟，練習用「調整時間」與「溝通」化解衝突！</p>
+            </div>
+            <button type="button" class="btn btn-blue" id="btn-speak-conflict">🔊 朗讀本案例</button>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;" id="conflict-case-btns"></div>
+          <div class="grid-4" id="conflict-steps-grid"></div>
+        </div>
+      </div>
+
+      <!-- 子分頁 D：家事分工 ＆ 113 安全守護站 -->
+      <div id="sub-safety" class="sub-panel">
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <span class="pill pill-green">重點 4 &amp; 5</span>
+              <h2>🧹 家事與溫馨互動大辨別</h2>
+              <p class="section-sub">家庭是學習與成長的地方，家事需分工合作。請判斷以下 6 種行為是否溫馨恰當！</p>
+            </div>
+            <button type="button" class="btn btn-orange" id="btn-reset-chores">🔄 重新辨別</button>
+          </div>
+          <div class="grid-2" id="chores-grid"></div>
+        </div>
+
+        <div class="card" style="background:#FFF1F2; border-color:#FB7185;">
+          <div class="section-head" style="margin-bottom:10px;">
+            <div style="display:flex; align-items:center; gap:14px;">
+              <div style="width:64px; height:64px; border-radius:16px; background:var(--coral); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; flex-shrink:0;">
+                <span style="font-size:0.72rem; font-weight:800;">專線</span>
+                <strong style="font-size:1.5rem; line-height:1;">113</strong>
+              </div>
+              <div>
+                <span class="pill pill-coral">🛡️ 重要安全守護站</span>
+                <h2 style="color:#BE123C;">113 保護專線（24 小時服務）</h2>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-speak-113">🔊 朗讀安全提醒</button>
+          </div>
+          <div style="background:#fff; padding:14px; border-radius:14px; border:1.5px solid #FDA4AF; font-size:0.94rem; font-weight:700;">
+            <p>如果自己或家人遭受<strong>家庭暴力或傷害</strong>，絕對不要隱瞞或保持沉默，要勇敢求助：</p>
+            <ul style="padding-left:20px; margin-top:6px;">
+              <li>主動告訴信任的<strong>「親人」</strong>或學校<strong>「師長」</strong>。</li>
+              <li>撥打 24 小時服務的<strong>「113 保護專線」</strong>，讓政府即時提供安全保護與協助。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- 分頁 4：🏆 素養實戰練功房（18 題隨機題庫） -->
+    <!-- ======================================================= -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="card" style="max-width:740px; margin:0 auto;">
+        <!-- 開始畫面 -->
+        <div id="quiz-start" style="text-align:center; padding:16px 0;">
+          <div style="font-size:3rem; margin-bottom:8px;">🏆</div>
+          <h2 style="font-size:1.5rem; font-weight:900;">素養實戰練功房（18 題隨機題庫）</h2>
+          <p class="section-sub" style="margin:8px 0 20px;">涵蓋校園活動、社團、人際禮貌、良性競爭、感謝服務人員、親戚稱謂、人口增減、角色衝突與 113 專線！</p>
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px;">
+            <button type="button" class="btn btn-green" id="btn-start-5" style="padding:13px 24px; font-size:1rem;">⚡ 5 題快速熱身</button>
+            <button type="button" class="btn btn-primary" id="btn-start-10" style="padding:13px 24px; font-size:1rem;">🏆 10 題完整挑戰</button>
+          </div>
+        </div>
+
+        <!-- 作答畫面 -->
+        <div id="quiz-play" class="hidden">
+          <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:2px solid var(--border); padding-bottom:10px; margin-bottom:14px;">
+            <div>
+              <span id="quiz-badge" class="pill pill-blue" style="margin:0 8px 0 0;">單選題</span>
+              <strong>第 <span id="quiz-idx">1</span> / <span id="quiz-total">5</span> 題</strong>
+            </div>
+            <button type="button" class="btn btn-blue" id="btn-speak-quiz">🔊 朗讀題目</button>
+          </div>
+          <h3 id="quiz-q-text" style="font-size:1.12rem; font-weight:900; margin-bottom:14px;"></h3>
+          <div id="quiz-opts"></div>
+          <div id="quiz-fb" class="hidden" style="padding:12px 14px; border-radius:14px; margin-top:10px; font-size:0.92rem;"></div>
+          <div style="text-align:right; margin-top:14px;">
+            <button type="button" id="btn-quiz-next" class="btn btn-primary hidden">下一題 ➡️</button>
+          </div>
+        </div>
+
+        <!-- 結算畫面 -->
+        <div id="quiz-result" class="hidden" style="text-align:center; padding:16px 0;">
+          <div id="quiz-badge-icon" style="font-size:3rem;">🥇</div>
+          <div style="font-size:0.9rem; color:var(--muted); margin-top:6px;">本次測驗得分</div>
+          <div style="font-size:2.8rem; font-weight:900; color:var(--coral);"><span id="quiz-final-score">100</span> 分</div>
+          <p id="quiz-result-msg" style="font-weight:800; margin:10px 0 20px;"></p>
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+            <button type="button" id="btn-quiz-retry" class="btn btn-orange hidden">🔁 錯題重練（<span id="quiz-wrong-num">0</span> 題）</button>
+            <button type="button" id="btn-quiz-home" class="btn btn-green">🎲 再抽新題</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* =========================================================
+         共用工具：語音朗讀 & Toast
+         ========================================================= */
+      let speechRate = 1.0;
+      let toastTimer = null;
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+      }
+
+      function speak(text) {
+        if (!('speechSynthesis' in window)) {
+          showToast('此瀏覽器不支援語音朗讀功能喔！');
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'zh-TW';
+        u.rate = speechRate;
+        window.speechSynthesis.speak(u);
+      }
+
+      function stopSpeak() {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+
+      document.querySelectorAll('.rate-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          speechRate = parseFloat(btn.dataset.rate);
+          document.querySelectorAll('.rate-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          showToast(`語速已切換為 ${speechRate}x`);
+        });
+      });
+      document.getElementById('btn-stop-speech').addEventListener('click', stopSpeak);
+
+      /* 主分頁切換 */
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopSpeak();
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById(btn.dataset.tab).classList.add('active');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      /* 第2課子分頁切換 */
+      document.querySelectorAll('.sub-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopSpeak();
+          document.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.sub-panel').forEach(p => p.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById(btn.dataset.sub).classList.add('active');
+        });
+      });
+
+      /* =========================================================
+         分頁 1：🌳 重點樹狀圖
+         ========================================================= */
+      const treeData = [
+        {
+          title: '🏫 第1課：參與校園活動',
+          bg: '#DBEAFE',
+          color: '#1D4ED8',
+          items: [
+            { name: '1. 校園裡的團體活動', text: '學習【不只在課堂】，也包含運動會、園遊會與節日活動；可依【興趣】、【老師與父母】的建議選擇社團。' },
+            { name: '2. 活動中的人際互動', text: '建立良好【人際關係】，遵守【活動規定】，不影響別人。' },
+            { name: '3. 互助合作與良性競爭', text: '團體活動需【分工合作】、發揮【專長】；互相競爭時學習別人的【優點】，共同成長。' },
+            { name: '4. 感謝在校園服務的人', text: '對為我們服務的人與團體，要心存【感謝】。' }
+          ]
+        },
+        {
+          title: '🏡 第2課：我的家庭生活',
+          bg: '#FFE4E6',
+          color: '#BE123C',
+          items: [
+            { name: '1. 家庭的功能與型態', text: '提供生活照顧與【安全】環境，陪伴我們成長的人就是【家人】。' },
+            { name: '2. 家中的角色與轉變', text: '根據關係不同而有不同的【稱呼】。' },
+            { name: '3. 家庭的活動與安排', text: '活動前共同安排，活動時遵守約定珍惜時光，活動後分享【收穫與感受】並表達感謝。' },
+            { name: '4. 主動分擔家庭工作', text: '家庭是【學習與成長】的地方，家事需【分工合作】、主動分擔。' },
+            { name: '5. 家人的關懷與尊重', text: '互相【關懷與尊重】、【溝通互助】；遇到家庭暴力勇敢求助，告知師長或撥打【113保護專線】。' },
+            { name: '6. 生活中的角色衝突', text: '可調整【時間】的運用或嘗試溝通。' }
+          ]
+        }
+      ];
+
+      let treeMode = 'view';
+      let treeBlanks = [];
+      let activeBlankId = 0;
+
+      function initTreeBlanks() {
+        treeBlanks = [];
+        let id = 0;
+        treeData.forEach(branch => {
+          branch.items.forEach(item => {
+            const matches = item.text.match(/【(.*?)】/g) || [];
+            matches.forEach(m => {
+              treeBlanks.push({ id: id++, ans: m.slice(1, -1), filled: false });
+            });
+          });
+        });
+        activeBlankId = 0;
+      }
+
+      function renderTree() {
+        const grid = document.getElementById('tree-grid');
+        grid.innerHTML = '';
+        let bIdx = 0;
+
+        treeData.forEach(branch => {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.style.marginBottom = '0';
+
+          let html = `<div class="tree-branch-title" style="background:${branch.bg}; color:${branch.color};">${branch.title}</div>`;
+          branch.items.forEach(item => {
+            const plain = `${item.name}。${item.text.replace(/【|】/g, '')}`;
+            const rendered = item.text.replace(/【(.*?)】/g, (_, word) => {
+              const cid = bIdx++;
+              if (treeMode === 'view') {
+                return `<span class="kw-tag" style="background:${branch.bg}; color:${branch.color};">${word}</span>`;
+              }
+              const b = treeBlanks[cid];
+              if (b.filled) return `<span class="blank-slot filled">✓ ${b.ans}</span>`;
+              const cls = cid === activeBlankId ? 'blank-slot active-slot' : 'blank-slot';
+              return `<button type="button" class="${cls}" data-blank="${cid}">點我填空</button>`;
+            });
+
+            html += `
+              <div class="tree-item">
+                <div class="tree-item-head">
+                  <span>${item.name}</span>
+                  <button type="button" class="btn btn-blue speak-tree-btn" data-text="${plain}" style="padding:4px 10px; font-size:0.78rem;">🔊 朗讀</button>
+                </div>
+                <p style="font-size:0.93rem;">${rendered}</p>
+              </div>
+            `;
+          });
+          card.innerHTML = html;
+          grid.appendChild(card);
+        });
+
+        grid.querySelectorAll('.speak-tree-btn').forEach(btn => {
+          btn.addEventListener('click', () => speak(btn.dataset.text));
+        });
+        grid.querySelectorAll('[data-blank]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeBlankId = parseInt(btn.dataset.blank, 10);
+            renderTree();
+          });
+        });
+      }
+
+      function renderWordBank() {
+        const bank = document.getElementById('tree-word-bank');
+        const remain = treeBlanks.filter(b => !b.filled);
+        const done = treeBlanks.length - remain.length;
+        document.getElementById('tree-progress-text').textContent = `${done} / ${treeBlanks.length}`;
+        document.getElementById('tree-progress-fill').style.width = `${(done / treeBlanks.length) * 100}%`;
+
+        bank.innerHTML = '';
+        if (remain.length === 0) {
+          bank.innerHTML = '<strong style="color:var(--green);">🎉 太棒了！全部重點詞彙都填完囉！</strong>';
+          return;
+        }
+        const shuffled = [...remain].sort(() => Math.random() - 0.5);
+        shuffled.forEach(item => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'word-chip';
+          btn.textContent = item.ans;
+          btn.addEventListener('click', () => {
+            if (activeBlankId === null || treeBlanks[activeBlankId].filled) {
+              const first = treeBlanks.find(b => !b.filled);
+              if (!first) return;
+              activeBlankId = first.id;
+            }
+            if (treeBlanks[activeBlankId].ans === item.ans) {
+              treeBlanks[activeBlankId].filled = true;
+              const next = treeBlanks.find(b => !b.filled);
+              activeBlankId = next ? next.id : null;
+              showToast(`✅ 答對了！「${item.ans}」填得很正確！`);
+              renderTree();
+              renderWordBank();
+            } else {
+              const slot = document.querySelector(`[data-blank="${activeBlankId}"]`);
+              if (slot) {
+                slot.classList.add('shake');
+                setTimeout(() => slot.classList.remove('shake'), 350);
+              }
+              showToast('💡 這個詞彙不太適合這裡喔，再試一次！');
+            }
+          });
+          bank.appendChild(btn);
+        });
+      }
+
+      document.getElementById('btn-tree-view').addEventListener('click', () => {
+        treeMode = 'view';
+        document.getElementById('btn-tree-view').className = 'btn btn-green';
+        document.getElementById('btn-tree-quiz').className = 'btn btn-outline';
+        document.getElementById('tree-quiz-bar').classList.add('hidden');
+        renderTree();
+      });
+
+      document.getElementById('btn-tree-quiz').addEventListener('click', () => {
+        treeMode = 'quiz';
+        document.getElementById('btn-tree-quiz').className = 'btn btn-primary';
+        document.getElementById('btn-tree-view').className = 'btn btn-outline';
+        document.getElementById('tree-quiz-bar').classList.remove('hidden');
+        if (treeBlanks.length === 0) initTreeBlanks();
+        renderTree();
+        renderWordBank();
+      });
+
+      document.getElementById('btn-tree-reset').addEventListener('click', () => {
+        initTreeBlanks();
+        renderTree();
+        renderWordBank();
+        showToast('🔄 已重置空格，重新挑戰吧！');
+      });
+
+      document.getElementById('btn-tree-reveal').addEventListener('click', () => {
+        treeBlanks.forEach(b => b.filled = true);
+        activeBlankId = null;
+        renderTree();
+        renderWordBank();
+        showToast('👀 已顯示全部解答！');
+      });
+
+      /* =========================================================
+         分頁 2：🏫 第1課：校園活動
+         ========================================================= */
+      const clubItems = [
+        { id: 'c1', icon: '🏃', name: '運動會', cat: '多元學習活動' },
+        { id: 'c2', icon: '🎪', name: '園遊會', cat: '多元學習活動' },
+        { id: 'c3', icon: '💐', name: '母親節活動', cat: '多元學習活動' },
+        { id: 'c4', icon: '🎤', name: '合唱團', cat: '音樂性社團' },
+        { id: 'c5', icon: '🏅', name: '田徑隊', cat: '運動性社團' },
+        { id: 'c6', icon: '⚽', name: '足球隊', cat: '運動性社團' }
+      ];
+      let selectedClub = null;
+      let placedClubs = new Set();
+
+      function renderClubPool() {
+        const pool = document.getElementById('club-pool');
+        pool.innerHTML = '';
+        const remain = clubItems.filter(c => !placedClubs.has(c.id));
+        if (remain.length === 0) {
+          pool.innerHTML = '<strong style="color:var(--green);">🎉 太厲害了！6 個活動與社團都分類完成！</strong>';
+          return;
+        }
+        remain.forEach(c => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `club-chip ${selectedClub === c.id ? 'selected' : ''}`;
+          btn.innerHTML = `<span>${c.icon}</span> ${c.name}`;
+          btn.addEventListener('click', () => {
+            selectedClub = c.id;
+            renderClubPool();
+          });
+          pool.appendChild(btn);
+        });
+      }
+
+      function resetClubGame() {
+        selectedClub = null;
+        placedClubs.clear();
+        ['多元學習活動', '音樂性社團', '運動性社團'].forEach(cat => {
+          document.getElementById(`bin-${cat}`).innerHTML = '';
+        });
+        renderClubPool();
+      }
+
+      document.querySelectorAll('.bin-box').forEach(bin => {
+        bin.addEventListener('click', () => {
+          if (!selectedClub) {
+            showToast('👆 請先點選上方的一張項目卡喔！');
+            return;
+          }
+          const item = clubItems.find(c => c.id === selectedClub);
+          const target = bin.dataset.cat;
+          if (item.cat === target) {
+            placedClubs.add(item.id);
+            selectedClub = null;
+            const tag = document.createElement('span');
+            tag.className = 'placed-tag';
+            tag.textContent = `${item.icon} ${item.name}`;
+            document.getElementById(`bin-${target}`).appendChild(tag);
+            renderClubPool();
+            showToast(`✅ 正確！「${item.name}」屬於${target}！`);
+          } else {
+            showToast(`🤔 「${item.name}」不屬於${target}喔，再想想看！`);
+          }
+        });
+      });
+
+      document.getElementById('btn-reset-club').addEventListener('click', resetClubGame);
+      document.getElementById('btn-speak-l1-club').addEventListener('click', () => {
+        speak('在學校裡，學習不只在課堂上，也包含運動會、園遊會和母親節活動。選擇社團時，可以依據自己的興趣，以及老師與父母的建議。');
+      });
+
+      /* 4 張翻翻卡 */
+      const flipCardsData = [
+        {
+          icon: '🖌️', title: '和老師相處（書法社）', bg: '#FFF1F2', border: '#FDA4AF',
+          hint: '遇到老師指導，怎麼做最有禮貌？',
+          points: ['有禮貌、看到老師主動打招呼。', '專心聽講與練習，遵守指導。', '活動結束主動洗毛筆、收拾桌面。', '向老師說「謝謝」表達感謝。']
+        },
+        {
+          icon: '🏀', title: '和同學相處（籃球社）', bg: '#EFF6FF', border: '#93C5FD',
+          hint: '和同學一起練球，怎麼維持好關係？',
+          points: ['遵守活動規定，排隊輪流投球。', '學長姐主動分享運球經驗幫助同學。', '活動結束大家一起收拾器材。', '建立良好人際關係，不影響別人。']
+        },
+        {
+          icon: '🎨', title: '互助合作（海報比賽）', bg: '#ECFDF5', border: '#6EE7B7',
+          hint: '小組一起做海報的三個步驟？',
+          points: ['1. 先一起討論主題、查詢資料。', '2. 發揮各自專長、分工製作。', '3. 彼此互助合作，共同完成海報！']
+        },
+        {
+          icon: '✍️', title: '良性競爭（作文比賽）', bg: '#FFFBEB', border: '#FCD34D',
+          hint: '比賽成績不如預期時該怎麼辦？',
+          points: ['1. 各自努力，爭取好成績。', '2. 成績不如預期也不必難過。', '3. 觀摩得獎作品，學習別人優點再挑戰！']
+        }
+      ];
+
+      function renderFlipCards() {
+        const grid = document.getElementById('l1-flip-grid');
+        grid.innerHTML = flipCardsData.map(c => `
+          <div class="flip-card">
+            <div class="flip-inner">
+              <div class="flip-face flip-front" style="background:${c.bg}; border-color:${c.border};">
+                <div style="font-size:2.4rem; margin-bottom:6px;">${c.icon}</div>
+                <h3 style="font-size:1.05rem; font-weight:900;">${c.title}</h3>
+                <p style="font-size:0.86rem; color:var(--muted); margin:6px 0 10px;">${c.hint}</p>
+                <span class="pill pill-orange" style="margin:0;">👆 點擊翻面看重點</span>
+              </div>
+              <div class="flip-face flip-back" style="border-color:${c.border};">
+                <strong style="font-size:0.95rem;">✨ ${c.title}</strong>
+                <ul>${c.points.map(p => `<li>${p}</li>`).join('')}</ul>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        grid.querySelectorAll('.flip-card').forEach(card => {
+          card.addEventListener('click', () => card.classList.toggle('flipped'));
+        });
+      }
+
+      document.getElementById('btn-speak-l1-flip').addEventListener('click', () => {
+        speak('在書法社要對老師有禮貌、主動洗毛筆收桌面並道謝；在籃球社要遵守規定輪流投球、分享經驗與收器材。海報比賽要分工合作發揮專長；作文比賽要良性競爭，學習別人的優點。');
+      });
+
+      /* 校園感謝地圖 */
+      const helpersData = [
+        { name: '學校老師', role: '用心教導各科知識、陪伴我們學習與解決困難。', color: '#F59E0B' },
+        { name: '交通導護志工', role: '風雨無阻指揮交通，守護學童上下學安全。', color: '#10B981' },
+        { name: '圖書館志工', role: '協助借還書、整理書架，提供找書服務。', color: '#3B82F6' },
+        { name: '工友叔叔阿姨', role: '維護校園環境、修剪花木與修繕物品設備。', color: '#F43F5E' },
+        { name: '警衛叔叔阿姨', role: '守護校門安全與門禁管理，保護全校師生。', color: '#8B5CF6' },
+        { name: '健康中心護理師', role: '定期量身高體重、照顧受傷或不舒服的同學。', color: '#EC4899' }
+      ];
+      let flowerTotal = 0;
+
+      function renderHelpers() {
+        const grid = document.getElementById('helpers-grid');
+        grid.innerHTML = helpersData.map((h, i) => `
+          <div style="background:var(--bg); border:2px solid var(--border); border-radius:16px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+            <div>
+              <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+                <svg width="42" height="42" viewBox="0 0 42 42" style="flex-shrink:0;">
+                  <circle cx="21" cy="21" r="19" fill="${h.color}" fill-opacity="0.18" stroke="${h.color}" stroke-width="2"/>
+                  <circle cx="21" cy="16" r="6" fill="#FFE0C8" stroke="#3B322C" stroke-width="1.8"/>
+                  <path d="M11 33c0-6 4.5-9 10-9s10 3 10 9" fill="${h.color}" stroke="#3B322C" stroke-width="1.8"/>
+                </svg>
+                <strong style="font-size:1rem;">${h.name}</strong>
+              </div>
+              <p style="font-size:0.86rem; color:var(--muted);">${h.role}</p>
+            </div>
+            <button type="button" class="btn btn-outline send-flower-btn" data-name="${h.name}" style="width:100%; border-color:#FDA4AF; color:#BE123C; background:#fff;">🌸 送出感謝小花</button>
+          </div>
+        `).join('');
+
+        grid.querySelectorAll('.send-flower-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            flowerTotal++;
+            document.getElementById('flower-count').textContent = flowerTotal;
+            showToast(`🌸 已送出一朵感謝小花給「${btn.dataset.name}」！謝謝您的付出！`);
+          });
+        });
+      }
+
+      /* =========================================================
+         分頁 3：🏡 第2課：家庭生活
+         ========================================================= */
+      /* 子分頁 A：家族樹與稱謂 */
+      const relatives = {
+        grandpa: { side: 'dad', label: '👴 爺爺(祖父)', desc: '爸爸的爸爸，稱為「祖父」或「爺爺」。', roles: ['爸爸的父親', '奶奶的丈夫', '我的爺爺'] },
+        grandma: { side: 'dad', label: '👵 奶奶(祖母)', desc: '爸爸的媽媽，稱為「祖母」或「奶奶」。', roles: ['爸爸的母親', '爺爺的妻子', '我的奶奶'] },
+        bofu: { side: 'dad', label: '伯父 / 伯母', desc: '爸爸的哥哥稱為「伯父」，伯父的妻子稱為「伯母」。', roles: ['爸爸的哥哥與嫂嫂', '堂兄弟姊妹的爸媽'] },
+        shushu: { side: 'dad', label: '叔叔 / 嬸嬸', desc: '爸爸的弟弟稱為「叔叔」，叔叔的妻子稱為「嬸嬸」。', roles: ['爸爸的弟弟與弟妹', '堂兄弟姊妹的爸媽'] },
+        gugu: { side: 'dad', label: '姑姑 / 姑丈', desc: '爸爸的姊妹稱為「姑姑」，姑姑的丈夫稱為「姑丈」。', roles: ['爸爸的姊妹與姊夫/妹夫', '表兄弟姊妹的爸媽'] },
+        tang: { side: 'dad', label: '堂兄弟姊妹', desc: '伯父或叔叔的小孩，比我大叫堂哥、堂姊，比我小叫堂弟、堂妹。', roles: ['伯父或叔叔的孩子', '與我同姓的平輩親戚'] },
+        waigong: { side: 'mom', label: '👴 外公(外祖父)', desc: '媽媽的爸爸，稱為「外祖父」或「外公」。', roles: ['媽媽的父親', '外婆的丈夫', '我的外公'] },
+        waipo: { side: 'mom', label: '👵 外婆(外祖母)', desc: '媽媽的媽媽，稱為「外祖母」或「外婆」。', roles: ['媽媽的母親', '外公的妻子', '我的外婆'] },
+        jiujiu: { side: 'mom', label: '舅舅 / 舅媽', desc: '媽媽的兄弟稱為「舅舅」，舅舅的妻子稱為「舅媽」。', roles: ['媽媽的哥哥或弟弟', '表兄弟姊妹的爸媽'] },
+        ayi: { side: 'mom', label: '阿姨 / 姨丈', desc: '媽媽的姊妹稱為「阿姨」，阿姨的丈夫稱為「姨丈」。', roles: ['媽媽的姊姊或妹妹', '表兄弟姊妹的爸媽'] },
+        biao: { side: 'mom', label: '表兄弟姊妹', desc: '姑姑、舅舅或阿姨的小孩，稱為表哥、表姊、表弟、表妹。', roles: ['姑姑、舅舅或阿姨的孩子'] },
+        dad: { side: 'core', label: '👨 爸爸', desc: '一個人在家庭中會同時扮演多重角色！', roles: ['我的爸爸', '爺爺奶奶的兒子', '媽媽的丈夫'] },
+        mom: { side: 'core', label: '👩 媽媽', desc: '一個人在家庭中會同時扮演多重角色！', roles: ['我的媽媽', '外公外婆的女兒', '爸爸的妻子'] },
+        me: { side: 'core', label: '🌟 我', desc: '根據與家人的關係不同，我們會有不同的稱呼與角色。', roles: ['爸爸媽媽的孩子', '爺爺奶奶的孫子/孫女', '學校的三年級學生'] }
+      };
+      let currentRelKey = 'me';
+
+      function renderFamilyTree() {
+        const dadList = document.getElementById('rel-dad-list');
+        const momList = document.getElementById('rel-mom-list');
+        dadList.innerHTML = '';
+        momList.innerHTML = '';
+
+        Object.keys(relatives).forEach(k => {
+          const r = relatives[k];
+          if (r.side === 'core') return;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'rel-btn';
+          btn.dataset.rel = k;
+          btn.textContent = r.label;
+          if (r.side === 'dad') dadList.appendChild(btn);
+          else momList.appendChild(btn);
+        });
+
+        document.querySelectorAll('.rel-btn').forEach(btn => {
+          btn.addEventListener('click', () => selectRelative(btn.dataset.rel));
+        });
+        selectRelative('me');
+      }
+
+      function selectRelative(key) {
+        currentRelKey = key;
+        const r = relatives[key];
+        document.querySelectorAll('.rel-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.rel === key);
+        });
+        document.getElementById('rel-detail-title').textContent = r.label;
+        document.getElementById('rel-detail-desc').textContent = r.desc;
+        document.getElementById('rel-detail-roles').innerHTML = r.roles
+          .map(role => `<span class="pill pill-blue" style="margin:0;">🎭 ${role}</span>`).join('');
+      }
+
+      document.getElementById('btn-speak-rel').addEventListener('click', () => {
+        const r = relatives[currentRelKey];
+        speak(`${r.label}。${r.desc} 多重角色包含：${r.roles.join('、')}。`);
+      });
+
+      /* 稱謂快問快答 12 題 */
+      const relQuizBank = [
+        { q: '爸爸的爸爸，我們應該稱呼他什麼？', opts: ['爺爺（祖父）', '外公（外祖父）', '伯父', '舅舅'], ans: '爺爺（祖父）' },
+        { q: '媽媽的媽媽，我們應該稱呼她什麼？', opts: ['外婆（外祖母）', '奶奶（祖母）', '阿姨', '姑姑'], ans: '外婆（外祖母）' },
+        { q: '爸爸的哥哥，我們應該稱呼他什麼？', opts: ['伯父', '叔叔', '舅舅', '姑丈'], ans: '伯父' },
+        { q: '爸爸的弟弟，我們應該稱呼他什麼？', opts: ['叔叔', '伯父', '姨丈', '舅舅'], ans: '叔叔' },
+        { q: '爸爸的姊姊或妹妹，我們應該稱呼她什麼？', opts: ['姑姑', '阿姨', '嬸嬸', '舅媽'], ans: '姑姑' },
+        { q: '媽媽的哥哥或弟弟，我們應該稱呼他什麼？', opts: ['舅舅', '叔叔', '伯父', '姑丈'], ans: '舅舅' },
+        { q: '媽媽的姊姊或妹妹，我們應該稱呼她什麼？', opts: ['阿姨', '姑姑', '伯母', '嬸嬸'], ans: '阿姨' },
+        { q: '舅舅的妻子，我們應該稱呼她什麼？', opts: ['舅媽', '嬸嬸', '伯母', '阿姨'], ans: '舅媽' },
+        { q: '姑姑的丈夫，我們應該稱呼他什麼？', opts: ['姑丈', '姨丈', '叔叔', '伯父'], ans: '姑丈' },
+        { q: '伯父或叔叔的小孩，是我的什麼親戚？', opts: ['堂兄弟姊妹', '表兄弟姊妹', '親兄弟姊妹', '外孫'], ans: '堂兄弟姊妹' },
+        { q: '阿姨或舅舅的小孩，是我的什麼親戚？', opts: ['表兄弟姊妹', '堂兄弟姊妹', '親兄弟姊妹', '侄子'], ans: '表兄弟姊妹' },
+        { q: '爸爸同時是我的爸爸、爺爺的兒子、媽媽的丈夫，這代表什麼？', opts: ['一個人在家會扮演多重角色', '每個人只能有一種稱呼', '爸爸只有一個角色', '稱呼都不會改變'], ans: '一個人在家會扮演多重角色' }
+      ];
+      let relOrder = [], relIdx = 0, relScore = 0, relAnswered = false;
+
+      function startRelQuiz() {
+        relOrder = [...relQuizBank].sort(() => Math.random() - 0.5);
+        relIdx = 0; relScore = 0;
+        document.getElementById('rel-quiz-score').textContent = '0';
+        renderRelQuestion();
+      }
+
+      function renderRelQuestion() {
+        relAnswered = false;
+        const item = relOrder[relIdx];
+        document.getElementById('rel-q-num').textContent = relIdx + 1;
+        document.getElementById('rel-q-text').textContent = item.q;
+        document.getElementById('rel-q-fb').classList.add('hidden');
+        document.getElementById('btn-next-rel-q').classList.add('hidden');
+
+        const optsBox = document.getElementById('rel-q-opts');
+        const shuffled = [...item.opts].sort(() => Math.random() - 0.5);
+        optsBox.innerHTML = '';
+        shuffled.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'opt-btn';
+          btn.style.marginBottom = '0';
+          btn.textContent = opt;
+          btn.addEventListener('click', () => {
+            if (relAnswered) return;
+            relAnswered = true;
+            const fb = document.getElementById('rel-q-fb');
+            fb.classList.remove('hidden');
+            if (opt === item.ans) {
+              relScore++;
+              document.getElementById('rel-quiz-score').textContent = relScore;
+              btn.classList.add('correct');
+              fb.style.background = 'var(--green-bg)';
+              fb.style.color = '#047857';
+              fb.textContent = '🎉 答對了！你對親戚稱謂很熟悉喔！';
+            } else {
+              btn.classList.add('wrong');
+              fb.style.background = 'var(--coral-bg)';
+              fb.style.color = '#BE123C';
+              fb.textContent = `💡 再加油！正確答案是「${item.ans}」。`;
+            }
+            const nextBtn = document.getElementById('btn-next-rel-q');
+            nextBtn.classList.remove('hidden');
+            nextBtn.textContent = relIdx === relOrder.length - 1 ? '🔄 再玩一次' : '下一題 ➡️';
+          });
+          optsBox.appendChild(btn);
+        });
+      }
+
+      document.getElementById('btn-next-rel-q').addEventListener('click', () => {
+        if (relIdx < relOrder.length - 1) { relIdx++; renderRelQuestion(); }
+        else startRelQuiz();
+      });
+      document.getElementById('btn-reset-rel-q').addEventListener('click', startRelQuiz);
+      document.getElementById('btn-speak-rel-q').addEventListener('click', () => speak(relOrder[relIdx].q));
+
+      /* 子分頁 B：家庭人口變化探索站（6個獨立情境，絕不連動更改一家四口） */
+      const popScenarios = [
+        {
+          id: 'birth', type: 'add', icon: '👶', title: '新生命出生', short: '弟弟或妹妹誕生',
+          desc: '小安的媽媽生下了可愛的妹妹，家中迎接新生命，家庭人口數因此「增加」了！',
+          role: '原本是獨生子的小安，多了一個「哥哥」的新角色，開始學習照顧妹妹。',
+          svg: '<svg width="110" height="88" viewBox="0 0 110 88" fill="none"><rect x="18" y="48" width="74" height="26" rx="12" fill="#FFE4E6" stroke="#F43F5E" stroke-width="2.5"/><circle cx="55" cy="36" r="14" fill="#FFE0C8" stroke="#3B322C" stroke-width="2.5"/><path d="M50 35h2M58 35h2M52 41c2 2 4 2 6 0" stroke="#3B322C" stroke-width="2" stroke-linecap="round"/><text x="84" y="24" font-size="16" font-weight="900" fill="#10B981">+1</text></svg>'
+        },
+        {
+          id: 'marry', type: 'add', icon: '💍', title: '家人結婚', short: '例如哥哥娶嫂嫂、姑姑嫁姑丈',
+          desc: '小華的哥哥結婚了，嫂嫂成為家裡的新成員一起生活，家庭人口數因此「增加」了！',
+          role: '哥哥多了「丈夫」的角色，小華也多了一位親切的「嫂嫂」。',
+          svg: '<svg width="110" height="88" viewBox="0 0 110 88" fill="none"><circle cx="38" cy="40" r="13" fill="#DBEAFE" stroke="#3B82F6" stroke-width="2.5"/><circle cx="72" cy="40" r="13" fill="#FFE4E6" stroke="#F43F5E" stroke-width="2.5"/><path d="M48 24c3-5 11-5 14 0-3 5-7 8-7 8s-4-3-7-8z" fill="#F43F5E"/><text x="84" y="22" font-size="16" font-weight="900" fill="#10B981">+1</text></svg>'
+        },
+        {
+          id: 'adopt', type: 'add', icon: '💛', title: '收養新成員', short: '透過收養迎接新孩子',
+          desc: '阿明家透過收養迎接了一位可愛的弟弟，大家彼此疼愛，家庭人口數因此「增加」了！',
+          role: '爸爸媽媽多了一份照顧責任，阿明也成為「哥哥」，陪伴弟弟一起成長。',
+          svg: '<svg width="110" height="88" viewBox="0 0 110 88" fill="none"><path d="M18 42L55 16l37 26" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="28" y="40" width="54" height="34" rx="6" fill="#D1FAE5" stroke="#10B981" stroke-width="2.5"/><path d="M55 63c-10-6-13-12-9-16 3-3 7-2 9 2 2-4 6-5 9-2 4 4 1 10-9 16z" fill="#F43F5E"/><text x="84" y="22" font-size="16" font-weight="900" fill="#10B981">+1</text></svg>'
+        },
+        {
+          id: 'pass', type: 'rem', icon: '🕊️', title: '家人過世', short: '長輩因年老或生病離世',
+          desc: '小美的爺爺年紀大了，安詳地離開了大家，家庭人口數因此「減少」了。',
+          role: '家人彼此安慰陪伴，小美也學會更珍惜身邊還在的每一位親人。',
+          svg: '<svg width="110" height="88" viewBox="0 0 110 88" fill="none"><circle cx="55" cy="44" r="24" fill="#DBEAFE" stroke="#3B82F6" stroke-width="2" stroke-dasharray="4 4"/><path d="M40 48c7-10 23-10 30 0-9 4-21 4-30 0z" fill="#fff" stroke="#3B322C" stroke-width="2.2"/><text x="84" y="22" font-size="16" font-weight="900" fill="#F43F5E">-1</text></svg>'
+        },
+        {
+          id: 'divorce', type: 'rem', icon: '🏡', title: '父母離婚', short: '父母分開生活，家庭組成改變',
+          desc: '小傑的父母經過溝通後決定離婚並分開居住，小傑和媽媽同住，家庭成員組成改變，同住人口數「減少」了。',
+          role: '家庭從雙親家庭轉變為單親家庭，但爸爸媽媽對小傑的愛依然存在。',
+          svg: '<svg width="110" height="88" viewBox="0 0 110 88" fill="none"><path d="M14 46L34 28l20 18v26H14V46z" fill="#FFE4E6" stroke="#F43F5E" stroke-width="2.2"/><path d="M56 46L76 28l20 18v26H56V46z" fill="#DBEAFE" stroke="#3B82F6" stroke-width="2.2"/><text x="86" y="22" font-size="16" font-weight="900" fill="#F43F5E">-1</text></svg>'
+        },
+        {
+          id: 'move', type: 'rem', icon: '🧳', title: '家人搬出', short: '結婚成家、外出工作或求學',
+          desc: '小晴的姊姊考上外地大學（或結婚搬進新家），搬出去獨立生活，同住的家庭人口數因此「減少」了。',
+          role: '姊姊學習獨立生活，小晴在家也主動幫忙分擔原本由姊姊負責的家事。',
+          svg: '<svg width="110" height="88" viewBox="0 0 110 88" fill="none"><rect x="30" y="30" width="50" height="40" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2.5"/><path d="M44 30V21h22v9" stroke="#3B322C" stroke-width="2.5"/><text x="84" y="22" font-size="16" font-weight="900" fill="#F43F5E">-1</text></svg>'
+        }
+      ];
+      let currentPopId = 'birth';
+      let exploredPop = new Set(['birth']);
+
+      function renderPopStage(id) {
+        currentPopId = id;
+        exploredPop.add(id);
+        const s = popScenarios.find(x => x.id === id);
+
+        document.getElementById('pop-progress-text').textContent = `${exploredPop.size} / ${popScenarios.length}`;
+        document.getElementById('pop-progress-fill').style.width = `${(exploredPop.size / popScenarios.length) * 100}%`;
+        document.getElementById('pop-stage-svg').innerHTML = s.svg;
+        document.getElementById('pop-stage-title').textContent = `${s.icon} ${s.title}`;
+        document.getElementById('pop-stage-desc').textContent = s.desc;
+        document.getElementById('pop-stage-role').textContent = s.role;
+
+        const badge = document.getElementById('pop-stage-badge');
+        badge.textContent = s.type === 'add' ? '➕ 人口增加的原因' : '➖ 人口減少的原因';
+        badge.className = s.type === 'add' ? 'pill pill-green' : 'pill pill-coral';
+
+        const addBox = document.getElementById('pop-list-add');
+        const remBox = document.getElementById('pop-list-rem');
+        addBox.innerHTML = '';
+        remBox.innerHTML = '';
+
+        popScenarios.forEach(item => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const activeCls = item.id === currentPopId ? (item.type === 'add' ? 'active-add' : 'active-rem') : '';
+          btn.className = `event-card ${activeCls}`;
+          btn.innerHTML = `
+            <div>
+              <strong style="font-size:0.95rem;">${item.icon} ${item.title}</strong>
+              <div style="font-size:0.8rem; color:var(--muted);">${item.short}</div>
+            </div>
+            <span class="pill ${exploredPop.has(item.id) ? 'pill-green' : 'pill-orange'}" style="margin:0;">${exploredPop.has(item.id) ? '✓ 已看' : '探索'}</span>
+          `;
+          btn.addEventListener('click', () => renderPopStage(item.id));
+          if (item.type === 'add') addBox.appendChild(btn);
+          else remBox.appendChild(btn);
+        });
+      }
+
+      document.getElementById('btn-speak-pop').addEventListener('click', () => {
+        const s = popScenarios.find(x => x.id === currentPopId);
+        speak(`${s.title}。${s.desc} 角色轉變：${s.role} 無論家庭成員怎麼轉變，只要彼此關心照顧、陪伴成長，就是溫暖的家。`);
+      });
+
+      /* 子分頁 C：露營三部曲 & 角色衝突解題機 */
+      const campData = [
+        { step: '1. 活動前', title: '📋 共同安排與訂約定', bg: '#FFFBEB', border: '#FCD34D', text: '全家人一起討論決定去露營，共同訂定「不亂跑」、「準時集合」等約定，讓每個人都有參與感。' },
+        { step: '2. 活動中', title: '⛺ 遵守約定、珍惜時光', bg: '#ECFDF5', border: '#6EE7B7', text: '遵守約定並珍惜相聚時光！例如爸爸教搭帳篷、媽媽提醒觀察螢火蟲的注意事項。' },
+        { step: '3. 活動後', title: '💌 分享感受、表達感謝', bg: '#FFF1F2', border: '#FDA4AF', text: '回家後分享這次活動的「收穫與感受」，並主動向辛苦安排的家人表達感謝。' }
+      ];
+
+      function renderCamp() {
+        document.getElementById('camp-steps').innerHTML = campData.map(c => `
+          <div style="background:${c.bg}; border:2px solid ${c.border}; border-radius:16px; padding:14px;">
+            <span class="pill pill-orange">${c.step}</span>
+            <h3 style="font-size:1rem; font-weight:900; margin-bottom:6px;">${c.title}</h3>
+            <p style="font-size:0.88rem;">${c.text}</p>
+          </div>
+        `).join('');
+      }
+      document.getElementById('btn-speak-camp').addEventListener('click', () => {
+        speak('家庭活動前，全家人共同安排並訂定約定；活動中遵守約定並珍惜相聚時光；活動後分享收穫與感受，並向家人表達感謝。');
+      });
+
+      const conflictCases = [
+        {
+          name: '🏀 嘉家（練球 vs. 複習）',
+          steps: [
+            { label: '1. 找出事實', text: '籃球比賽快到了，嘉家假日想去公園練球，但同時又想花時間複習功課。' },
+            { label: '2. 說明感受', text: '兩件事都很重要，覺得時間不夠用，有點煩惱。' },
+            { label: '3. 提出發現', text: '試著「調整時間的運用」，把練球和複習功課的時間妥善分配。' },
+            { label: '4. 美好未來', text: '嘉家決定先打一小時籃球，就回家專心複習功課，兩件事都順利完成！' }
+          ]
+        },
+        {
+          name: '🎭 娃郁（戲劇 vs. 作業）',
+          steps: [
+            { label: '1. 找出事實', text: '娃郁選上學校戲劇活動演出，爸爸擔心練習會讓他沒時間完成每天的作業。' },
+            { label: '2. 說明感受', text: '娃郁很想參加演出，但也理解爸爸是關心自己的課業。' },
+            { label: '3. 提出發現', text: '主動和爸爸「溝通」，說出自己的想法並提出負責任的約定。' },
+            { label: '4. 美好未來', text: '娃郁和爸爸約定只要按時完成功課，就能繼續參加演出，達成雙贏！' }
+          ]
+        },
+        {
+          name: '📚 小杰（作業 vs. 做家事）',
+          steps: [
+            { label: '1. 找出事實', text: '小杰放學發現今天作業很多，但他已經答應媽媽要幫忙做家事。' },
+            { label: '2. 說明感受', text: '時間有限，擔心做不完會讓媽媽失望，覺得有點緊張。' },
+            { label: '3. 提出發現', text: '先冷靜下來「調整時間的運用」，並與媽媽溝通討論順序。' },
+            { label: '4. 美好未來', text: '安排好時間再依序完成功課和家事，既負責任又幫了媽媽的忙！' }
+          ]
+        }
+      ];
+      let cCaseIdx = 0, cUnlocked = 0;
+
+      function renderConflict() {
+        const btns = document.getElementById('conflict-case-btns');
+        btns.innerHTML = conflictCases.map((c, i) => `
+          <button type="button" class="btn ${i === cCaseIdx ? 'btn-primary' : 'btn-outline'}" data-case="${i}">${c.name}</button>
+        `).join('');
+        btns.querySelectorAll('[data-case]').forEach(b => {
+          b.addEventListener('click', () => {
+            cCaseIdx = parseInt(b.dataset.case, 10);
+            cUnlocked = 0;
+            renderConflict();
+          });
+        });
+
+        const grid = document.getElementById('conflict-steps-grid');
+        grid.innerHTML = conflictCases[cCaseIdx].steps.map((s, i) => {
+          if (i <= cUnlocked) {
+            return `<div style="background:#fff; border:2px solid var(--green); border-radius:14px; padding:14px;">
+              <strong style="color:var(--green); font-size:0.9rem;">${s.label}</strong>
+              <p style="font-size:0.88rem; margin-top:6px;">${s.text}</p>
+            </div>`;
+          }
+          const isNext = i === cUnlocked + 1;
+          return `<button type="button" data-step="${i}" style="border:2px dashed ${isNext ? 'var(--coral)' : 'var(--border)'}; background:${isNext ? 'var(--coral-bg)' : 'var(--bg)'}; border-radius:14px; padding:14px; min-height:110px; opacity:${isNext ? 1 : 0.6};">
+            <strong style="display:block; font-size:0.9rem; margin-bottom:4px;">${s.label}</strong>
+            <span style="font-size:0.8rem; color:${isNext ? '#BE123C' : 'var(--muted)'}; font-weight:800;">${isNext ? '👆 點擊解鎖' : '🔒 請先解鎖上一步'}</span>
+          </button>`;
+        }).join('');
+
+        grid.querySelectorAll('[data-step]').forEach(b => {
+          b.addEventListener('click', () => {
+            const idx = parseInt(b.dataset.step, 10);
+            if (idx === cUnlocked + 1) { cUnlocked = idx; renderConflict(); }
+          });
+        });
+      }
+
+      document.getElementById('btn-speak-conflict').addEventListener('click', () => {
+        const c = conflictCases[cCaseIdx];
+        speak(`${c.name}。` + c.steps.map(s => `${s.label}：${s.text}`).join(' '));
+      });
+
+      /* 子分頁 D：家事與溫馨互動大辨別 & 113 */
+      const choresData = [
+        { text: '🍽️ 主動洗碗、幫忙做家事', good: true, fb: '沒錯！主動分擔家事能減輕家人辛勞。' },
+        { text: '🛏️ 整理自己的房間與書桌', good: true, fb: '太棒了！自己的空間自己整理是負責的表現。' },
+        { text: '💆 幫工作累了的爸爸捶背', good: true, fb: '好貼心！體貼父母能讓家庭更溫暖。' },
+        { text: '🧸 搶弟弟的玩具不還給他', good: false, fb: '不恰當喔！手足之間應該互相分享與禮讓。' },
+        { text: '😠 意見不同就和姊姊吵架', good: false, fb: '不恰當喔！意見不同時應該耐心溝通。' },
+        { text: '😒 對家人表現冷漠、不關心', good: false, fb: '不恰當喔！家人之間要互相「關懷與尊重」。' }
+      ];
+
+      function renderChores() {
+        const grid = document.getElementById('chores-grid');
+        grid.innerHTML = choresData.map((c, i) => `
+          <div style="background:var(--bg); border:2px solid var(--border); border-radius:14px; padding:14px;">
+            <div style="font-weight:900; font-size:0.96rem; margin-bottom:10px;">${c.text}</div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn btn-outline chore-btn" data-idx="${i}" data-val="true" style="flex:1;">⭕ 溫馨分擔</button>
+              <button type="button" class="btn btn-outline chore-btn" data-idx="${i}" data-val="false" style="flex:1;">❌ 不恰當</button>
+            </div>
+            <div id="chore-fb-${i}" class="hidden" style="margin-top:8px; font-size:0.84rem; font-weight:800;"></div>
+          </div>
+        `).join('');
+
+        grid.querySelectorAll('.chore-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = parseInt(btn.dataset.idx, 10);
+            const chosen = btn.dataset.val === 'true';
+            const item = choresData[idx];
+            const fb = document.getElementById(`chore-fb-${idx}`);
+            fb.classList.remove('hidden');
+            if (chosen === item.good) {
+              fb.style.color = '#047857';
+              fb.textContent = `✅ 答對了！${item.fb}`;
+            } else {
+              fb.style.color = '#BE123C';
+              fb.textContent = `💡 再想想看！${item.fb}`;
+            }
+          });
+        });
+      }
+      document.getElementById('btn-reset-chores').addEventListener('click', renderChores);
+      document.getElementById('btn-speak-113').addEventListener('click', () => {
+        speak('遇到家庭暴力或傷害時，要勇敢求助，可以告訴親人、師長，或撥打24小時服務的113保護專線。');
+      });
+
+      /* =========================================================
+         分頁 4：🏆 素養實戰練功房（18 題隨機題庫）
+         ========================================================= */
+      const quizBank = [
+        { type: '是非題', q: '在學校裡，學習不只在課堂上，運動會、園遊會和母親節活動也都是多元的學習活動。', opts: ['⭕ 正確', '❌ 錯誤'], ans: '⭕ 正確', exp: '校園裡有豐富的團體活動，可以增進學習與人際互動。' },
+        { type: '單選題', q: '選擇學校社團時，可以依據什麼來挑選最適合自己的社團？', opts: ['自己的興趣，以及老師與父母的建議', '隨便抽籤決定就好', '只選不用練習的社團', '完全聽同學的，不考慮自己興趣'], ans: '自己的興趣，以及老師與父母的建議', exp: '依自己的「興趣」與「老師與父母」的建議，最能選到適合的社團！' },
+        { type: '單選題', q: '參加書法社結束後，哪一種做法最能展現對老師的尊重與負責？', opts: ['主動洗淨毛筆、收拾桌面並向老師道謝', '把髒毛筆留在桌上直接離開', '叫旁邊的同學幫忙收用具', '還沒下課就先跑出去玩'], ans: '主動洗淨毛筆、收拾桌面並向老師道謝', exp: '活動結束主動整理用具並向老師道謝，是有禮貌又負責的好表現。' },
+        { type: '單選題', q: '在籃球社活動中，學長姐主動教導學弟妹運球技巧，這是什麼表現？', opts: ['互相幫助與分享經驗', '嚴厲批評別人', '不遵守活動規定', '故意炫耀'], ans: '互相幫助與分享經驗', exp: '同學遇到困難時分享自己的經驗，能建立良好的人際關係。' },
+        { type: '單選題', q: '小組參加海報比賽時，應該怎麼做才能順利完成？', opts: ['討論主題、發揮各自專長並分工合作', '全部交給最會畫畫的同學一個人做', '大家各畫各的，不用討論', '直接抄襲別人的作品'], ans: '討論主題、發揮各自專長並分工合作', exp: '團體活動需要「分工合作」、發揮「專長」，共同完成任務。' },
+        { type: '單選題', q: '參加作文比賽如果成績不如預期，哪一種態度屬於「良性競爭」？', opts: ['觀摩得獎作品，學習別人的優點再挑戰', '生氣不再參加任何比賽', '抱怨比賽規則不公平', '取笑得獎的同學'], ans: '觀摩得獎作品，學習別人的優點再挑戰', exp: '良性競爭可以學習別人的優點、提升能力，帶來成長！' },
+        { type: '單選題', q: '在校園裡，負責「指揮交通、守護學童上下學安全」的是誰？', opts: ['交通導護志工', '圖書館志工', '健康中心護理師', '工友叔叔阿姨'], ans: '交通導護志工', exp: '交通導護志工每天守護我們上、放學的交通安全。' },
+        { type: '單選題', q: '負責「維護校園環境、修剪花草與修繕設備」的校園服務人員是誰？', opts: ['工友叔叔阿姨', '圖書館志工', '新生服務隊', '交通導護志工'], ans: '工友叔叔阿姨', exp: '工友叔叔阿姨辛苦維護校園環境與修繕物品設備，我們要心存感謝。' },
+        { type: '親戚稱謂', q: '爸爸的哥哥，我們應該稱呼他什麼？', opts: ['伯父', '叔叔', '舅舅', '姑丈'], ans: '伯父', exp: '爸爸的哥哥稱為「伯父」，爸爸的弟弟稱為「叔叔」。' },
+        { type: '親戚稱謂', q: '媽媽的弟弟和妹妹，我們應該分別稱呼他們什麼？', opts: ['舅舅和阿姨', '叔叔和姑姑', '伯父和嬸嬸', '姑丈和姨丈'], ans: '舅舅和阿姨', exp: '媽媽的兄弟稱「舅舅」，媽媽的姊妹稱「阿姨」。' },
+        { type: '親戚稱謂', q: '「伯父或叔叔的小孩」與「舅舅或阿姨的小孩」，分別應該怎麼稱呼？', opts: ['堂兄弟姊妹、表兄弟姊妹', '表兄弟姊妹、堂兄弟姊妹', '全部都叫堂兄弟姊妹', '全部都叫親兄弟姊妹'], ans: '堂兄弟姊妹、表兄弟姊妹', exp: '伯父與叔叔的小孩是「堂」兄弟姊妹；姑姑、舅舅、阿姨的小孩是「表」兄弟姊妹。' },
+        { type: '單選題', q: '下列哪一項事件會讓家庭人口數「增加」？', opts: ['新生命出生（弟弟或妹妹誕生）', '姊姊結婚搬到新家居住', '長輩年老過世', '家人到外地讀大學搬離家中'], ans: '新生命出生（弟弟或妹妹誕生）', exp: '新生命出生、家人結婚同住、收養新成員，都會讓家庭人口數增加。' },
+        { type: '單選題', q: '下列哪一項事件會讓同住的家庭人口數「減少」？', opts: ['家人外出工作或結婚搬出', '媽媽生下可愛的小寶寶', '哥哥結婚後和嫂嫂同住', '家庭收養了一位新孩子'], ans: '家人外出工作或結婚搬出', exp: '家人過世、父母離婚、家人搬出（結婚/工作/求學），都會讓同住人口減少。' },
+        { type: '是非題', q: '安排全家露營等家庭活動時，活動前可以由全家人一起討論安排並訂定約定。', opts: ['⭕ 正確', '❌ 錯誤'], ans: '⭕ 正確', exp: '活動前全家人共同安排，能讓每個人都有參與感，增進彼此感情。' },
+        { type: '單選題', q: '小杰放學回家發現作業很多，但又答應媽媽要幫忙做家事，他怎麼做最恰當？', opts: ['安排好時間的運用，再依序完成功課和家事', '不做家事，假裝忘記答應媽媽', '不寫功課，全部時間拿來做家事', '發脾氣抱怨事情太多'], ans: '安排好時間的運用，再依序完成功課和家事', exp: '遇到角色或時間衝突時，可以「調整時間的運用」並依序完成！' },
+        { type: '單選題', q: '娃郁想參加學校戲劇演出，但爸爸擔心會影響寫作業，娃郁怎麼做最好？', opts: ['主動和爸爸溝通，約定按時完成功課就繼續參加', '偷偷練習不讓爸爸知道', '對爸爸大哭大鬧', '乾脆放棄寫作業'], ans: '主動和爸爸溝通，約定按時完成功課就繼續參加', exp: '遇到角色衝突時，與家人耐心「溝通」並訂定約定是很好的解決辦法。' },
+        { type: '單選題', q: '如果自己或家人遭受家庭暴力或傷害，應該怎麼做最恰當？', opts: ['勇敢求助，告知師長或撥打「113保護專線」', '保持沉默，當作沒發生', '覺得丟臉不敢告訴任何人', '用暴力反擊對方'], ans: '勇敢求助，告知師長或撥打「113保護專線」', exp: '遇到家庭暴力要勇敢求助，可告知親人、師長，或撥打 24 小時服務的 113 保護專線！' },
+        { type: '單選題', q: '下列哪一種行為最有助於增進家庭的溫馨關係？', opts: ['主動分擔家事，並尊重家人的想法與感受', '搶弟弟的玩具不分享', '對家人的關心表現冷漠', '把所有家事都推給爸爸媽媽'], ans: '主動分擔家事，並尊重家人的想法與感受', exp: '家人間互相「關懷與尊重」、分工合作分擔家事，家就會更溫馨！' }
+      ];
+
+      let activeQuiz = [], qIdx = 0, qScore = 0, wrongQs = [], qAnswered = false;
+
+      function startQuiz(count, customList = null) {
+        activeQuiz = customList ? [...customList].sort(() => Math.random() - 0.5)
+                                : [...quizBank].sort(() => Math.random() - 0.5).slice(0, count);
+        qIdx = 0; qScore = 0; wrongQs = [];
+        document.getElementById('quiz-start').classList.add('hidden');
+        document.getElementById('quiz-result').classList.add('hidden');
+        document.getElementById('quiz-play').classList.remove('hidden');
+        renderQuizQ();
+      }
+
+      function renderQuizQ() {
+        qAnswered = false;
+        const item = activeQuiz[qIdx];
+        document.getElementById('quiz-badge').textContent = item.type;
+        document.getElementById('quiz-idx').textContent = qIdx + 1;
+        document.getElementById('quiz-total').textContent = activeQuiz.length;
+        document.getElementById('quiz-q-text').textContent = item.q;
+        document.getElementById('quiz-fb').classList.add('hidden');
+        document.getElementById('btn-quiz-next').classList.add('hidden');
+
+        const optsBox = document.getElementById('quiz-opts');
+        const list = item.type === '是非題' ? ['⭕ 正確', '❌ 錯誤'] : [...item.opts].sort(() => Math.random() - 0.5);
+        optsBox.innerHTML = '';
+        list.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'opt-btn';
+          btn.textContent = opt;
+          btn.addEventListener('click', () => {
+            if (qAnswered) return;
+            qAnswered = true;
+            const fb = document.getElementById('quiz-fb');
+            fb.classList.remove('hidden');
+            if (opt === item.ans) {
+              qScore++;
+              btn.classList.add('correct');
+              fb.style.background = 'var(--green-bg)';
+              fb.innerHTML = `<strong style="color:#047857;">🎉 答對了！</strong><div style="margin-top:4px;">解析：${item.exp}</div>`;
+            } else {
+              wrongQs.push(item);
+              btn.classList.add('wrong');
+              fb.style.background = 'var(--coral-bg)';
+              fb.innerHTML = `<strong style="color:#BE123C;">💡 再加油！正確答案是「${item.ans}」</strong><div style="margin-top:4px;">解析：${item.exp}</div>`;
+            }
+            const nextBtn = document.getElementById('btn-quiz-next');
+            nextBtn.classList.remove('hidden');
+            nextBtn.textContent = qIdx === activeQuiz.length - 1 ? '查看成績 🏆' : '下一題 ➡️';
+          });
+          optsBox.appendChild(btn);
+        });
+      }
+
+      document.getElementById('btn-start-5').addEventListener('click', () => startQuiz(5));
+      document.getElementById('btn-start-10').addEventListener('click', () => startQuiz(10));
+      document.getElementById('btn-speak-quiz').addEventListener('click', () => speak(activeQuiz[qIdx].q));
+      document.getElementById('btn-quiz-next').addEventListener('click', () => {
+        stopSpeak();
+        if (qIdx < activeQuiz.length - 1) { qIdx++; renderQuizQ(); }
+        else {
+          document.getElementById('quiz-play').classList.add('hidden');
+          document.getElementById('quiz-result').classList.remove('hidden');
+          const score = Math.round((qScore / activeQuiz.length) * 100);
+          document.getElementById('quiz-final-score').textContent = score;
+          document.getElementById('quiz-badge-icon').textContent = score === 100 ? '🏆' : score >= 80 ? '🥇' : '🌟';
+          document.getElementById('quiz-result-msg').textContent =
+            score === 100 ? '滿分通關！你是第三單元社會小達人！' :
+            score >= 80 ? '表現很優秀喔！再複習一下就滿分了！' : '繼續加油，把錯題再練一次會更熟練！';
+          const retryBtn = document.getElementById('btn-quiz-retry');
+          if (wrongQs.length > 0) {
+            retryBtn.classList.remove('hidden');
+            document.getElementById('quiz-wrong-num').textContent = wrongQs.length;
+          } else {
+            retryBtn.classList.add('hidden');
+          }
+        }
+      });
+      document.getElementById('btn-quiz-retry').addEventListener('click', () => startQuiz(wrongQs.length, wrongQs));
+      document.getElementById('btn-quiz-home').addEventListener('click', () => {
+        document.getElementById('quiz-result').classList.add('hidden');
+        document.getElementById('quiz-start').classList.remove('hidden');
+      });
+
+      /* =========================================================
+         初始化全部模組
+         ========================================================= */
+      initTreeBlanks();
+      renderTree();
+      resetClubGame();
+      renderFlipCards();
+      renderHelpers();
+      renderFamilyTree();
+      startRelQuiz();
+      renderPopStage('birth');
+      renderCamp();
+      renderConflict();
+      renderChores();
+    });
+  </script>
+</body>
+</html>
